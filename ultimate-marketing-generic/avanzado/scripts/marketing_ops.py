@@ -11,9 +11,13 @@ import sqlite3
 import sys
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
-METRICS = ("visits", "leads_saved", "qualified", "meetings_held", "proposals",
-           "won", "lost", "purchases", "revenue_minor", "refund_minor", "spend_minor")
+METRICS = ("visits", "leads_saved", "qualified", "meetings_booked", "meetings_held", "proposals",
+           "won", "lost", "signups", "first_activations", "first_returns", "purchases", "revenue_minor", "refund_minor", "spend_minor")
+CHANNELS = {"paid_search", "paid_social", "organic_search", "organic_social",
+            "paid_other", "organic_other", "direct", "email", "referral",
+            "partners", "outbound", "tenders", "other", "unknown"}
 RULES = {
+    "meeting_booked": ("INFO", "Registrar reserva sin volver a contar una reprogramación."),
     "tracking_failed": ("P1", "Verificar evento, ingestión y persistencia antes de usar datos."),
     "form_save_failed": ("P1", "Confirmar alcance del fallo, revisar cola y escalar."),
     "checkout_failed": ("P1", "Comprobar checkout y pagos; escalar a la persona responsable."),
@@ -157,35 +161,62 @@ def scan(db, config, inbox, now):
     return stats
 
 
-def snapshots(path, currency):
+def validate_metric_fields(row, extra=()):
+    if not isinstance(row, dict) or set(row) - {*METRICS, *extra}:
+        raise ValueError("El snapshot contiene campos no admitidos.")
+    for key in METRICS:
+        value = row.get(key)
+        if value is not None and (type(value) is not int or value < 0):
+            raise ValueError("Métricas: enteros no negativos o null.")
+
+
+def validate_snapshots(rows, currency):
     result = {}
-    if path is None:
-        return result
-    rows = read_json(path)
     if not isinstance(rows, list):
         raise ValueError("Snapshots debe ser una lista.")
     for row in rows:
-        if not isinstance(row, dict) or set(row) - {*METRICS, "day", "currency"}:
-            raise ValueError("El snapshot contiene campos no admitidos.")
+        validate_metric_fields(row, ("day", "currency", "by_channel"))
         day = date.fromisoformat(row["day"])
         if day in result or row.get("currency") != currency:
             raise ValueError("Fecha duplicada o moneda de snapshot distinta.")
+        breakdown = row.get("by_channel", {})
+        if not isinstance(breakdown, dict) or set(breakdown) - CHANNELS:
+            raise ValueError("Desglose de canal inválido.")
+        for channel_row in breakdown.values():
+            validate_metric_fields(channel_row)
         for key in METRICS:
-            value = row.get(key)
-            if value is not None and (type(value) is not int or value < 0):
-                raise ValueError("Métricas: enteros no negativos o null.")
+            values = [c.get(key) for c in breakdown.values()]
+            if row.get(key) is not None and sum(v for v in values if v is not None) > row[key]:
+                raise ValueError("Los canales superan el total.")
         result[day] = row
     return result
 
 
+def snapshots(path, currency):
+    return {} if path is None else validate_snapshots(read_json(path), currency)
+
+
 def window(rows, days):
-    return {
+    result = {
         "from": str(days[0]), "through": str(days[-1]),
         "missing_days": [str(d) for d in days if d not in rows],
         "totals": {k: sum(rows[d][k] for d in days)
                    if all(d in rows and rows[d].get(k) is not None for d in days) else None
                    for k in METRICS}
     }
+
+    labels = {label for d in days for label in rows.get(d, {}).get("by_channel", {})}
+    if labels:
+        result["by_channel"] = {}
+        for label in sorted(labels):
+            parts = [rows.get(d, {}).get("by_channel", {}).get(label) for d in days]
+            result["by_channel"][label] = {
+                "missing_days": [str(d) for d, part in zip(days, parts) if part is None],
+                "totals": {k: sum(part[k] for part in parts)
+                           if all(part is not None and part.get(k) is not None for part in parts)
+                           else None for k in METRICS}
+            }
+    return result
 
 
 def report(db, config, zone, mode, now, rows):

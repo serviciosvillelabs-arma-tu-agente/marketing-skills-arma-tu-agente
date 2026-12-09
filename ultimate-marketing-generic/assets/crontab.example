@@ -1,8 +1,0 @@
-# PLANTILLA INACTIVA. No instalar sin revisar y aprobar.
-# Usa rutas absolutas sin espacios o ajusta el quoting. Cron usa la zona del host salvo configuración verificada.
-# El exportador autorizado actualiza snapshots.json antes del informe.
-# La carpeta privada inbox debe existir; los productores depositan eventos normalizados sin PII.
-# Cron solo genera archivos locales; no manda DMs, alertas externas ni modifica campañas.
-5 9 * * * /usr/bin/python3 /ABS/SKILL/scripts/marketing_ops.py --config /ABS/OPS/config.json --db /ABS/OPS/state.db daily --snapshot /ABS/OPS/snapshots.json --out /ABS/OPS/reports/daily.json >> /ABS/OPS/cron.log 2>&1
-10 10 * * 1 /usr/bin/python3 /ABS/SKILL/scripts/marketing_ops.py --config /ABS/OPS/config.json --db /ABS/OPS/state.db weekly --snapshot /ABS/OPS/snapshots.json --out /ABS/OPS/reports/weekly.json >> /ABS/OPS/cron.log 2>&1
-*/15 * * * * /usr/bin/python3 /ABS/SKILL/scripts/marketing_ops.py --config /ABS/OPS/config.json --db /ABS/OPS/state.db scan /ABS/OPS/inbox >> /ABS/OPS/cron.log 2>&1

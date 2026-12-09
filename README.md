@@ -4,9 +4,9 @@
 
 # Tu primera misión: encuentra dónde se atascan tus ventas
 
-**Ultimate Marketing Skill** guía a Claude Code o Codex para pasar de «no sé por dónde empezar» a un plan de marketing y ventas que puedes ejecutar. Empieza con tu web y un objetivo: el skill revisa lo que ya existe, te pregunta lo que falta y prioriza qué hacer primero.
+**Ultimate Marketing Skill v1.1** te ayuda a encontrar qué frena tus ventas y salir con un plan de 14 días. Empieza con tu web y un objetivo: el skill revisa lo que ya existe y solo te pregunta lo que falta.
 
-[**▶ Iniciar misión: instalar el skill**](ultimate-marketing-generic/README.md#instalación-por-proyecto) · [Ver el skill](ultimate-marketing-generic/SKILL.md) · [Ver el seguimiento](ultimate-marketing-generic/references/operations.md)
+[**▶ Iniciar misión sin instalar nada**](ultimate-marketing-generic/EMPEZAR.md) · [Instalar en Claude Code o Codex](ultimate-marketing-generic/README.md) · [Operación avanzada](ultimate-marketing-generic/avanzado/README.md)
 
 ## Mapa de misiones
 
@@ -19,7 +19,7 @@
 
 ## Dale tu primer encargo
 
-> Usa `ultimate-marketing-generic` en modo `onboard`. Mi web es **[URL]** y quiero **[objetivo medible]**. Revisa lo público, pregúntame solo lo que falta y dime qué harías en los próximos 14 días y cómo lo medirías.
+> Ayúdame a decidir qué mejorar primero. Mi web es **[URL]** y quiero **[objetivo medible]**. Revisa lo público, pregúntame solo lo que falta y dime qué harías en los próximos 14 días y cómo lo medirías.
 
 El paquete usa ejemplos ficticios. Puedes empezar sin conectar cuentas. El seguimiento en vivo requiere fuentes autorizadas y configuración; el skill no publica, envía ni gasta por su cuenta.
 

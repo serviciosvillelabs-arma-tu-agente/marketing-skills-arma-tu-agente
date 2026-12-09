@@ -18,7 +18,11 @@ Cada rutina necesita dueño, fuente y frescura, condición para actuar, permisos
 ## Contrato local
 Copia el ejemplo de config y cambia el proyecto, moneda, zona, cooldown y lista de fuentes permitidas. Una base por negocio. Usa una carpeta privada con permisos del usuario; guarda config, snapshots, inbox y base fuera del repo o exclúyelos del versionado. Nunca metas PII ni secretos.
 
-**Snapshots**: array JSON, una fila agregada por día local completo y moneda. Los montos son unidades menores de la moneda (por ejemplo, centavos para monedas con dos decimales); define estos campos en el diccionario de medición. Omite o usa null para datos faltantes, nunca cero fingido. En modo weekly cada agregado es nulo si falta una medición de alguno de sus días. No sumes recurrentes ni métricas de alcance único entre días; el contrato solo admite conteos aditivos. Los reportes agregan todos los canales; para separar canales produce análisis adicional a partir de un export autorizado.
+**Snapshots**: array JSON, una fila agregada por día local completo y moneda. Los montos son unidades menores de la moneda (por ejemplo, centavos para monedas con dos decimales); define estos campos en el diccionario de medición. Omite o usa null para datos faltantes, nunca cero fingido. En modo weekly cada agregado es nulo si falta una medición de alguno de sus días. No sumes recurrentes ni métricas de alcance único entre días; el contrato solo admite conteos aditivos. Puedes agregar `by_channel` con métricas del mismo día, usando un canal autorizado del contrato. Los totales por canal se reportan aparte; no duplican ni sustituyen el total general. Sin fila explícita, ese canal queda sin dato; si mediste cero, escribe 0. Los canales representan atribuciones exclusivas por métrica; no metas el mismo conteo en dos canales. Ejemplos: `paid_search`, `paid_social`, `organic_search`, `organic_social`, `partners`, `tenders`, `unknown`.
+
+Para servicios, `meetings_booked` cuenta la primera confirmación, `meetings_held` lo que efectivamente ocurrió. El evento informativo `meeting_booked` no alimenta automáticamente el snapshot: el productor agregado sigue siendo la fuente de esa métrica.
+
+Para apps, `signups`, `first_activations` y `first_returns` cuentan hitos únicos por persona **en el día en que ocurren**, no porcentajes. No dividas los regresos de hoy por los registros de hoy. Evalúa tasas con el export por cohorte del sistema de analítica y la [guía de apps](../references/consumer-apps.md).
 
 **Eventos**: objeto JSON con event_id estable global por proyecto, kind, entity (ID opaco), occurred_at (ISO con zona) y source permitido. Para idempotencia usa el mismo event_id al reintentar. Al crear un archivo en inbox, escribe primero un temporal y renómbralo a .json de forma atómica. El runner consulta hasta 500 archivos por pasada, registra duplicados sin repetir alertas, agrupa por tipo/entidad/fuente/ventana y archiva válidos e inválidos en processed/rejected. No crea alertas externas. Por exposición de datos, no inyectes al runner archivos originales de leads o payloads completos.
 
@@ -32,3 +36,21 @@ Ejemplo seguro:
 2. Ejecutar en paralelo con reportes humanos por una semana; comparar con CRM/pagos y verificar si el horario cae bien en la zona real del equipo. En Mac si el equipo duerme o está apagado, cron no es un SLA; usar un host siempre encendido o mecanismo nativo apropiado.
 3. Con aprobación, activar solo el calendario de lectura/reporte acordado. Si se quiere un análisis por IA, pasar el reporte local agregado y el estado de proyecto a Claude/Codex en un job separado de solo lectura; el paquete no ejecuta agentes en segundo plano ni conecta servicios por su cuenta.
 4. Stop: deshabilitar entradas del scheduler y pausar productores; conservar registros según política. No reactivar automáticamente. Para errores repetidos, falla de acceso, cambio de moneda/zona o ruido alto, congelar recomendaciones y pedir revisión humana. En reactivación, validar un caso de prueba y verificar la siguiente corrida.
+
+
+## De dónde salen los datos
+
+1. **Ya hay un reporte:** registra quién lo genera, de qué fuentes y con qué permisos. Si entrega lo necesario, usa ese reporte; no reemplaces ni dupliques el proceso.
+2. **Hay un export agregado CSV:** usa el conversor local. Las columnas obligatorias son `day,currency,channel`; las demás son métricas admitidas. Deja el canal vacío para el total diario, y deja una cifra vacía si no está disponible. No incluyas nombres, identificadores de clientes ni texto libre.
+3. **No hay export:** entrega al dueño un contrato de entrada y una prueba con datos ficticios. El skill no crea acceso por su cuenta. No actives calendario ni notificaciones hasta verificar una corrida real autorizada.
+
+Prueba local desde `avanzado/` (Python 3.10+). El ejemplo contiene datos ficticios de una fecha fija.
+
+```bash
+python3 -m unittest discover -s tests -v
+RUN_DIR="$(mktemp -d)"
+python3 scripts/prepare_snapshot.py --config ops-config.example.json export.example.csv > "$RUN_DIR/snapshots.json"
+python3 scripts/marketing_ops.py --config ops-config.example.json --db "$RUN_DIR/demo.db" daily --snapshot "$RUN_DIR/snapshots.json"
+```
+
+Para producción, genera el snapshot en un temporal privado, reemplázalo atómicamente solo si el conversor termina bien y verifica frescura antes de usarlo. Si falla el export, no leas un archivo antiguo como si fuera de hoy. Los productores de eventos son las fuentes autorizadas existentes: emiten solo el contrato local y entregan a la carpeta del runner. La plantilla de cron está inactiva. Antes de activarla, registra productor, dueño, fuente, última corrida exitosa y stop.
