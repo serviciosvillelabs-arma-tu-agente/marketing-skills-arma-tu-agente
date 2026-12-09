@@ -1,9 +1,26 @@
-# Ultimate Marketing Skill
+<p align="center">
+  <img src="assets/ultimate-marketing-banner.svg" alt="Arma tu Agente · Ultimate Marketing Skill · Misión 01" width="1160">
+</p>
 
-Edición genérica para Claude Code y Codex: onboarding, diagnóstico, estrategia, funnel de marketing y ventas, y rutinas de seguimiento.
+# Tu primera misión: encuentra dónde se atascan tus ventas
 
-- [Instalación y primer encargo](ultimate-marketing-generic/README.md)
-- [Instrucciones del skill](ultimate-marketing-generic/SKILL.md)
-- [Operación y monitoreo local](ultimate-marketing-generic/references/operations.md)
+**Ultimate Marketing Skill** guía a Claude Code o Codex para pasar de «no sé por dónde empezar» a un plan de marketing y ventas que puedes ejecutar. Empieza con tu web y un objetivo: el skill revisa lo que ya existe, te pregunta lo que falta y prioriza qué hacer primero.
 
-Los ejemplos usan datos ficticios. El paquete no conecta servicios, no activa campañas y no instala tareas programadas por su cuenta.
+[**▶ Iniciar misión: instalar el skill**](ultimate-marketing-generic/README.md#instalación-por-proyecto) · [Ver el skill](ultimate-marketing-generic/SKILL.md) · [Ver el seguimiento](ultimate-marketing-generic/references/operations.md)
+
+## Mapa de misiones
+
+| Nivel | Qué haces | Qué te llevas |
+| :-- | :-- | :-- |
+| **01 · Diagnostica** | Revisas la oferta, el público, la web y los datos que autorizas. | El punto del funnel que conviene arreglar primero. |
+| **02 · Capta** | Eliges qué probar en Google Ads, Meta Ads, LinkedIn, Instagram o Facebook. | Un primer sprint de 14 días, con landings, contenido y lead magnets según el caso. |
+| **03 · Convierte** | Diseñas el seguimiento desde el primer contacto hasta la propuesta, el cierre y la postventa. | Pasos, responsables y métricas para cada etapa. |
+| **04 · Mantén** | Agrupas alertas y revisas qué funcionó con rutinas diarias y semanales. | Un plan que se ajusta con datos, sin rehacerlo cada lunes. |
+
+## Dale tu primer encargo
+
+> Usa `ultimate-marketing-generic` en modo `onboard`. Mi web es **[URL]** y quiero **[objetivo medible]**. Revisa lo público, pregúntame solo lo que falta y dime qué harías en los próximos 14 días y cómo lo medirías.
+
+El paquete usa ejemplos ficticios. Puedes empezar sin conectar cuentas. El seguimiento en vivo requiere fuentes autorizadas y configuración; el skill no publica, envía ni gasta por su cuenta.
+
+[Arma tu Agente](https://armatuagente.cl/)

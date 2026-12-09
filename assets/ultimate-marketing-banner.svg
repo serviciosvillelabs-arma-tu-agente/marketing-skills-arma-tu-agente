@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="306" viewBox="0 0 1160 306" role="img" aria-labelledby="title desc">
+  <title id="title">Arma tu Agente · Ultimate Marketing Skill</title>
+  <desc id="desc">Arte arcade en azul marino con un robot pixel art, detalles rosados y cian, y el texto Misión 01.</desc>
+  <defs>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M2 2h2v2H2z" fill="#284563"/></pattern>
+  </defs>
+  <rect x="0" y="0" width="1160" height="306" rx="14" fill="#070B18"/>
+  <path d="M16 16H1144V290H16Z" fill="none" stroke="#243C5E" stroke-width="2"/>
+  <path d="M16 46V16H47M1114 16h30v30M16 260v30h31M1114 290h30v-30" fill="none" stroke="#7EC1E8" stroke-width="3"/>
+  <path d="M780 25h355v254H780z" fill="url(#dots)" opacity=".6"/>
+  <path d="M806 248h303M786 269h343M822 227h275M868 222l-56 54m94-54-28 54m66-54v54m38-54 28 54m10-54 56 54" fill="none" stroke="#26486A" opacity=".65" stroke-width="2"/>
+  <path d="M58 39h256v39H58z" fill="#1D132B" stroke="#FF3D8B" stroke-width="2"/>
+  <text x="73" y="64" fill="#FFD5E6" font-family="monospace" font-size="17" font-weight="700" letter-spacing="2">ARMA TU AGENTE</text>
+  <text x="57" y="144" fill="#FFF3DE" font-family="monospace" font-size="61" font-weight="700" letter-spacing="-2">ULTIMATE</text>
+  <text x="55" y="207" fill="#FFF3DE" font-family="monospace" font-size="61" font-weight="700" letter-spacing="-2">MARKETING SKILL</text>
+  <text x="59" y="253" fill="#7EC1E8" font-family="monospace" font-size="22" font-weight="700" letter-spacing="1">DIAGNOSTICA · PLANIFICA · OPERA</text>
+  <g shape-rendering="crispEdges">
+    <path d="M814 112h8v8h8v8h-8v8h-8v-8h-8v-8h8zM1069 190h7v7h7v7h-7v7h-7v-7h-7v-7h7z" fill="#7EC1E8"/>
+    <path d="M1071 87h8v8h8v8h-8v8h-8v-8h-8v-8h8zM851 208h5v5h5v5h-5v5h-5v-5h-5v-5h5z" fill="#FF3D8B"/>
+    <path d="M933 77h14v24h-14z" fill="#7EC1E8"/>
+    <path d="M931 63h18v17h-18z" fill="#FF3D8B"/>
+    <path d="M902 99h76v10h12v11h10v53h-10v11h-12v9h-76v-9h-12v-11h-10v-53h10v-11h12z" fill="#72C9F0"/>
+    <path d="M902 111h75v8h10v56h-10v7h-75v-7h-10v-56h10z" fill="#132137"/>
+    <path d="M907 123h66v8h7v33h-7v8h-66v-8h-7v-33h7z" fill="#070B18"/>
+    <path d="M910 139h11v13h-11zM959 139h11v13h-11zM930 155h20v6h-20z" fill="#FFF3DE"/>
+    <path d="M870 132h10v34h-10zM1000 132h10v34h-10zM907 193h67v34h-67z" fill="#497FAF"/>
+    <path d="M916 199h49v20h-49z" fill="#84D5F2"/>
+    <path d="M924 204h15v9h-15z" fill="#FF3D8B"/>
+    <path d="M946 204h7v9h-7z" fill="#070B18"/>
+    <path d="M907 227h23v7h-23zM951 227h23v7h-23z" fill="#84D5F2"/>
+    <path d="M831 169h13v3h-13zM1034 137h21v3h-21zM850 89h13v3h-13z" fill="#497FAF"/>
+  </g>
+  <text x="940" y="271" fill="#FF7EB3" font-family="monospace" font-size="18" font-weight="700" letter-spacing="2" text-anchor="middle">MISIÓN 01</text>
+</svg>
