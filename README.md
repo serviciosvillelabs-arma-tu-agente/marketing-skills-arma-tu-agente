@@ -25,6 +25,11 @@ El paquete usa ejemplos ficticios. Puedes empezar sin conectar cuentas. El segui
 
 [Arma tu Agente](https://armatuagente.cl/)
 
-## Autor y feedback
+## Cuéntanos cómo te fue
 
-Creado por **Álvaro Villena**. ¿Lo probaste con tu agente? Cuéntame qué te sirvió, qué falló o qué sumarías en [Issues de GitHub](https://github.com/serviciosvillelabs-arma-tu-agente/marketing-skills-arma-tu-agente/issues). Los reportes son públicos: no incluyas credenciales, datos de clientes ni conversaciones privadas.
+Creado por **Álvaro Villena**. ¿Probaste el skill con tu agente? Nos encantaría saber qué te sirvió, qué no calzó o qué le agregarías.
+
+- **¿Tienes feedback o necesitas ayuda?** [Escríbenos en Issues](https://github.com/serviciosvillelabs-arma-tu-agente/marketing-skills-arma-tu-agente/issues). Estaremos pendientes por ahí.
+- **¿Ya hiciste una mejora?** [Compártela con un Pull Request](https://github.com/serviciosvillelabs-arma-tu-agente/marketing-skills-arma-tu-agente/pulls) y cuéntanos qué cambiaste y por qué.
+
+Estos espacios son públicos. No incluyas credenciales, datos de clientes ni conversaciones privadas.

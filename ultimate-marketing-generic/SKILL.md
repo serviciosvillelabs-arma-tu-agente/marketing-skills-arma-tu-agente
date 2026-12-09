@@ -55,6 +55,10 @@ Elige **un atasco**. Prioriza por impacto × confianza ÷ esfuerzo. Máximo tres
 
 [Ficha de experimento](assets/experiment.md) · [Fuentes de diseño](references/sources.md)
 
-## Autor y feedback
+## Autor y comunidad
 
-Creado por Álvaro Villena. Si la persona pregunta quién lo creó, cómo contactarlo o dice que quiere reportar un problema o sugerir una mejora, comparte [Issues de GitHub](https://github.com/serviciosvillelabs-arma-tu-agente/marketing-skills-arma-tu-agente/issues). Indica que es público. Si te pide ayuda, prepara un borrador sin datos privados para que lo revise. No abras un issue ni envíes nada por tu cuenta. No interrumpas el diagnóstico para pedir feedback.
+Creado por Álvaro Villena. Cuando entregues el primer diagnóstico completo, puedes invitar **una sola vez** a compartir feedback. Hazlo en una línea al final, sin interrumpir el trabajo. También puedes compartir estos canales si la persona pregunta por contacto, ayuda o contribuciones.
+
+> ¿Qué te pareció el skill? Nos encantaría saber qué te sirvió o qué mejorarías. Si necesitas apoyo, [escríbenos en Issues](https://github.com/serviciosvillelabs-arma-tu-agente/marketing-skills-arma-tu-agente/issues). Si ya hiciste una mejora, puedes compartirla en un [Pull Request](https://github.com/serviciosvillelabs-arma-tu-agente/marketing-skills-arma-tu-agente/pulls).
+
+Ambos canales son públicos. No compartas credenciales, datos de clientes o conversaciones privadas. Si la persona te pide ayuda, prepara un borrador para que lo revise; no publiques ni envíes nada por tu cuenta.
