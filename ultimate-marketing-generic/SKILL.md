@@ -55,3 +55,6 @@ Elige **un atasco**. Prioriza por impacto × confianza ÷ esfuerzo. Máximo tres
 
 [Ficha de experimento](assets/experiment.md) · [Fuentes de diseño](references/sources.md)
 
+## Autor y feedback
+
+Creado por Álvaro Villena. Si la persona pregunta quién lo creó, cómo contactarlo o dice que quiere reportar un problema o sugerir una mejora, comparte [Issues de GitHub](https://github.com/serviciosvillelabs-arma-tu-agente/marketing-skills-arma-tu-agente/issues). Indica que es público. Si te pide ayuda, prepara un borrador sin datos privados para que lo revise. No abras un issue ni envíes nada por tu cuenta. No interrumpas el diagnóstico para pedir feedback.

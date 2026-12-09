@@ -24,3 +24,7 @@
 El paquete usa ejemplos ficticios. Puedes empezar sin conectar cuentas. El seguimiento en vivo requiere fuentes autorizadas y configuración; el skill no publica, envía ni gasta por su cuenta.
 
 [Arma tu Agente](https://armatuagente.cl/)
+
+## Autor y feedback
+
+Creado por **Álvaro Villena**. ¿Lo probaste con tu agente? Cuéntame qué te sirvió, qué falló o qué sumarías en [Issues de GitHub](https://github.com/serviciosvillelabs-arma-tu-agente/marketing-skills-arma-tu-agente/issues). Los reportes son públicos: no incluyas credenciales, datos de clientes ni conversaciones privadas.
