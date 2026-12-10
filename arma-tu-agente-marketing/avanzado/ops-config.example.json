@@ -1,0 +1,7 @@
+{
+  "project": "demo-marketing",
+  "timezone": "America/Santiago",
+  "currency": "CLP",
+  "event_cooldown_minutes": 120,
+  "allowed_event_sources": ["web", "crm", "payments", "ads", "collector"]
+}
