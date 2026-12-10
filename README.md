@@ -1,27 +1,42 @@
 <p align="center">
-  <img src="assets/ultimate-marketing-banner.svg" alt="Arma tu Agente · Ultimate Marketing Skill · Misión 01" width="1160">
+  <img src="assets/marketing-arma-tu-agente-banner.svg" alt="Arma tu Agente · Marketing · un agente, 5 áreas" width="1160">
 </p>
 
-# Tu primera misión: encuentra dónde se atascan tus ventas
+# Marketing · Arma tu Agente
 
-**Ultimate Marketing Skill v1.1** te ayuda a encontrar qué frena tus ventas y salir con un plan de 14 días. Empieza con tu web y un objetivo: el skill revisa lo que ya existe y solo te pregunta lo que falta.
+**Descubre qué arreglar primero para que te escriban más clientes, y sal con un plan de 14 días.**
 
-[**▶ Iniciar misión sin instalar nada**](ultimate-marketing-generic/EMPEZAR.md) · [Instalar en Claude Code o Codex](ultimate-marketing-generic/README.md) · [Operación avanzada](ultimate-marketing-generic/avanzado/README.md)
+Tu agente revisa tu web o tu Instagram, te hace como máximo cuatro preguntas, elige **un solo atasco** y te entrega un plan en dos semanas: lo que haces tú, con los minutos que toma, y lo que te deja listo tu agente para tu visto. Está pensado para dueños y jefes de pymes que no son técnicos.
 
-## Mapa de misiones
+[**▶ Empezar en 5 minutos, sin instalar nada**](arma-tu-agente-marketing/EMPEZAR.md) · [Instalar en Claude Code o Codex](arma-tu-agente-marketing/README.md) · [Avanzado (opcional)](arma-tu-agente-marketing/avanzado/README.md)
 
-| Nivel | Qué haces | Qué te llevas |
-| :-- | :-- | :-- |
-| **01 · Diagnostica** | Revisas la oferta, el público, la web y los datos que autorizas. | El punto del funnel que conviene arreglar primero. |
-| **02 · Capta** | Eliges qué probar en Google Ads, Meta Ads, LinkedIn, Instagram o Facebook. | Un primer sprint de 14 días, con landings, contenido y lead magnets según el caso. |
-| **03 · Convierte** | Diseñas el seguimiento desde el primer contacto hasta la propuesta, el cierre y la postventa. | Pasos, responsables y métricas para cada etapa. |
-| **04 · Mantén** | Agrupas alertas y revisas qué funcionó con rutinas diarias y semanales. | Un plan que se ajusta con datos, sin rehacerlo cada lunes. |
+## Qué hace tu agente en Marketing
+
+- Te dice en qué tramo se te pierde la gente: **te ven**, **te entienden** o **te escriben**.
+- Te deja un plan de 14 días que cabe en el tiempo que de verdad tienes.
+- Te propone una sola cifra para saber si funcionó y qué hacer el día 14.
+- Cada semana te puede dejar listo **tu contenido de la semana**: el post y un mensaje para los clientes que no vuelven.
+- No publica, no envía y no gasta nada sin tu sí.
 
 ## Dale tu primer encargo
 
-> Ayúdame a decidir qué mejorar primero. Mi web es **[URL]** y quiero **[objetivo medible]**. Revisa lo público, pregúntame solo lo que falta y dime qué harías en los próximos 14 días y cómo lo medirías.
+Copia esto en Claude o en ChatGPT (el bloque completo, con las reglas, está en [Empezar](arma-tu-agente-marketing/EMPEZAR.md)):
 
-El paquete usa ejemplos ficticios. Puedes empezar sin conectar cuentas. El seguimiento en vivo requiere fuentes autorizadas y configuración; el skill no publica, envía ni gasta por su cuenta.
+> Mi negocio es **[qué vendes y a quién]**. Mi web o Instagram es **[link]**. En Marketing me gustaría **[lo que quieres lograr en 14 días]**. Dame el plan de 14 días.
+
+## Un agente, 5 áreas
+
+Arma tu Agente es **un solo agente** que aprende las áreas de tu negocio, una a la vez. Cada área tiene su skill:
+
+1. **Tecnología**: el Paso 0, la base de tu agente (qué sabe de tu negocio y cuáles son sus reglas).
+2. **Marketing**: este skill.
+3. **Ventas**: prospección, cotizaciones, seguimiento y cierre.
+4. **Operaciones**: implementación, entregas y soporte a tus clientes.
+5. **Finanzas**: facturas, cobros y caja.
+
+Los otros cuatro skills vienen en camino. ¿No sabes por cuál partir? Haz el [diagnóstico de Arma tu Agente](https://villelab.com/arma-tu-agente/diagnostico): toma unos 3 minutos y te dice qué área conviene primero.
+
+Los ejemplos de este repositorio son ficticios. Puedes empezar sin conectar ninguna cuenta.
 
 [Arma tu Agente](https://armatuagente.cl/)
 
@@ -29,7 +44,7 @@ El paquete usa ejemplos ficticios. Puedes empezar sin conectar cuentas. El segui
 
 Creado por **Álvaro Villena**. ¿Probaste el skill con tu agente? Nos encantaría saber qué te sirvió, qué no calzó o qué le agregarías.
 
-- **¿Tienes feedback o necesitas ayuda?** [Escríbenos en Issues](https://github.com/serviciosvillelabs-arma-tu-agente/marketing-skills-arma-tu-agente/issues). Estaremos pendientes por ahí.
+- **¿Tienes comentarios o necesitas ayuda?** [Escríbenos en Issues](https://github.com/serviciosvillelabs-arma-tu-agente/marketing-skills-arma-tu-agente/issues). Estamos pendientes por ahí.
 - **¿Ya hiciste una mejora?** [Compártela con un Pull Request](https://github.com/serviciosvillelabs-arma-tu-agente/marketing-skills-arma-tu-agente/pulls) y cuéntanos qué cambiaste y por qué.
 
-Estos espacios son públicos. No incluyas credenciales, datos de clientes ni conversaciones privadas.
+Estos espacios son públicos. No incluyas claves, datos de clientes ni conversaciones privadas.

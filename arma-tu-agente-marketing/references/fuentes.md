@@ -1,6 +1,8 @@
-# Procedencia y criterio de síntesis
+# De dónde sale este skill
 
-Revisión del catálogo y secciones de trabajo de 83 archivos SKILL.md de los paquetes seleccionados para esta síntesis, con lectura focalizada de estrategia, oferta, loops, ads, conversiones, RevOps, ventas y contenido. En los repositorios generalistas de Composio y BenAI se seleccionó el skill pertinente, no todos los listados del repositorio. Los resultados de marketing reportados por terceros no se incorporaron como promesa ni umbral universal.
+Este archivo es para quien quiera saber en qué se basa el skill. El agente no necesita leerlo para trabajar.
+
+La primera versión salió de revisar 83 archivos SKILL.md de los paquetes de abajo, con foco en estrategia, oferta, anuncios, medición, ventas y contenido. De los repositorios generalistas (Composio y BenAI) se tomó solo el skill pertinente. Los resultados de marketing que reportan terceros no se usaron como promesa ni como meta. La versión 2.0 lo adapta al método Arma tu Agente (un agente, 5 áreas) y a pymes chilenas, y deja para los skills de Ventas y Finanzas lo que es de esas áreas.
 
 | Fuente revisada | Qué se sintetizó |
 |---|---|
