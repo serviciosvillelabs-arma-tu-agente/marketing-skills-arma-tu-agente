@@ -117,4 +117,4 @@ Cuándo convendrían 5 repositorios: si cada área se fuera a vender por separad
 - [ ] El ejemplo de plan usa a Rodrigo o a Maca y está marcado como ficticio.
 - [ ] Ninguna promesa de resultados ni cifras sin fuente.
 - [ ] Las pruebas pasan (`python3 -m unittest discover -s avanzado/tests` dentro de la carpeta), incluida la revisión de links e idioma.
-- [ ] El repositorio tiene licencia (hoy no tiene: lo decide Álvaro).
+- [x] El repositorio tiene licencia MIT (decidido por Álvaro el 10-dic-2026).
