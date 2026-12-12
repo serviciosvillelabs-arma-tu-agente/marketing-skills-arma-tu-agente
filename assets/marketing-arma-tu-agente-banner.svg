@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1160" height="306" viewBox="0 0 1160 306" role="img" aria-labelledby="title desc">
-  <title id="title">Arma tu Agente · Ultimate Marketing Skill</title>
-  <desc id="desc">Arte arcade en azul marino con un robot pixel art, detalles rosados y cian, y el texto Misión 01.</desc>
+  <title id="title">Arma tu Agente · Marketing</title>
+  <desc id="desc">Arte arcade en azul marino con un robot pixel art, detalles rosados y cian, y el texto Un agente, 5 áreas.</desc>
   <defs>
     <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M2 2h2v2H2z" fill="#284563"/></pattern>
   </defs>
@@ -11,9 +11,9 @@
   <path d="M806 248h303M786 269h343M822 227h275M868 222l-56 54m94-54-28 54m66-54v54m38-54 28 54m10-54 56 54" fill="none" stroke="#26486A" opacity=".65" stroke-width="2"/>
   <path d="M58 39h256v39H58z" fill="#1D132B" stroke="#FF3D8B" stroke-width="2"/>
   <text x="73" y="64" fill="#FFD5E6" font-family="monospace" font-size="17" font-weight="700" letter-spacing="2">ARMA TU AGENTE</text>
-  <text x="57" y="144" fill="#FFF3DE" font-family="monospace" font-size="61" font-weight="700" letter-spacing="-2">ULTIMATE</text>
-  <text x="55" y="207" fill="#FFF3DE" font-family="monospace" font-size="61" font-weight="700" letter-spacing="-2">MARKETING SKILL</text>
-  <text x="59" y="253" fill="#7EC1E8" font-family="monospace" font-size="22" font-weight="700" letter-spacing="1">DIAGNOSTICA · PLANIFICA · OPERA</text>
+  <text x="57" y="144" fill="#FFF3DE" font-family="monospace" font-size="61" font-weight="700" letter-spacing="-2">SKILL DE</text>
+  <text x="55" y="207" fill="#FFF3DE" font-family="monospace" font-size="61" font-weight="700" letter-spacing="-2">MARKETING</text>
+  <text x="59" y="253" fill="#7EC1E8" font-family="monospace" font-size="22" font-weight="700" letter-spacing="1">DIAGNOSTICA · PLANIFICA · MIDE</text>
   <g shape-rendering="crispEdges">
     <path d="M814 112h8v8h8v8h-8v8h-8v-8h-8v-8h8zM1069 190h7v7h7v7h-7v7h-7v-7h-7v-7h7z" fill="#7EC1E8"/>
     <path d="M1071 87h8v8h8v8h-8v8h-8v-8h-8v-8h8zM851 208h5v5h5v5h-5v5h-5v-5h-5v-5h5z" fill="#FF3D8B"/>
@@ -30,5 +30,5 @@
     <path d="M907 227h23v7h-23zM951 227h23v7h-23z" fill="#84D5F2"/>
     <path d="M831 169h13v3h-13zM1034 137h21v3h-21zM850 89h13v3h-13z" fill="#497FAF"/>
   </g>
-  <text x="940" y="271" fill="#FF7EB3" font-family="monospace" font-size="18" font-weight="700" letter-spacing="2" text-anchor="middle">MISIÓN 01</text>
+  <text x="940" y="271" fill="#FF7EB3" font-family="monospace" font-size="18" font-weight="700" letter-spacing="2" text-anchor="middle">1 AGENTE · 5 ÁREAS</text>
 </svg>

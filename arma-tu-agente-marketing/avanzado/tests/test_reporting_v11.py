@@ -27,8 +27,8 @@ class ReportingTests(unittest.TestCase):
         self.assertIsNone(report["totals"]["meetings_held"])
 
     def test_csv_conversion_and_app_counts(self):
-        rows = convert(ROOT / "export.example.csv", "EUR")
-        totals = ops.window(ops.validate_snapshots(rows, "EUR"), [date(2026, 12, 8)])["totals"]
+        rows = convert(ROOT / "export.example.csv", "CLP")
+        totals = ops.window(ops.validate_snapshots(rows, "CLP"), [date(2026, 12, 8)])["totals"]
         self.assertEqual([totals[k] for k in ("signups", "first_activations", "first_returns")], [9, 5, 2])
         self.assertEqual(rows[0]["by_channel"]["paid_search"]["first_returns"], 0)
 

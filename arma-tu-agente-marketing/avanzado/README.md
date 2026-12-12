@@ -1,4 +1,14 @@
-# Operar sin dejar que el agente actúe a ciegas
+# Avanzado (opcional): reportes con tus propios datos
+
+> **Si no usas terminal, no necesitas esta carpeta.** El plan de 14 días funciona completo en Claude o ChatGPT con [Empezar](../EMPEZAR.md). Esto es para quien ya tiene sus datos en una planilla o sistema, sabe correr Python y quiere un reporte diario y semanal en su propio computador.
+
+**Qué hace:** dos scripts de Python (sin instalar librerías, sin internet) que convierten un CSV con tus números diarios en un reporte, y ordenan avisos de cosas que fallaron (un formulario que no guardó, un tope de gasto alcanzado). Todo queda en archivos locales: no publica, no envía mensajes, no toca tus campañas y no se conecta a ninguna cuenta.
+
+**Qué no hace:** no saca los datos por ti. Alguien (tú, tu planilla o un sistema que ya tengas) tiene que dejar el CSV listo. Tampoco reemplaza un reporte que ya te funcione.
+
+El resto de esta página es técnico.
+
+## Operar sin dejar que el agente actúe a ciegas
 
 ## Tres ritmos (ajustar en onboarding)
 | Ritmo | Insumos y trabajo | Salida |
@@ -22,7 +32,7 @@ Copia el ejemplo de config y cambia el proyecto, moneda, zona, cooldown y lista 
 
 Para servicios, `meetings_booked` cuenta la primera confirmación, `meetings_held` lo que efectivamente ocurrió. El evento informativo `meeting_booked` no alimenta automáticamente el snapshot: el productor agregado sigue siendo la fuente de esa métrica.
 
-Para apps, `signups`, `first_activations` y `first_returns` cuentan hitos únicos por persona **en el día en que ocurren**, no porcentajes. No dividas los regresos de hoy por los registros de hoy. Evalúa tasas con el export por cohorte del sistema de analítica y la [guía de apps](../references/consumer-apps.md).
+Para apps, `signups`, `first_activations` y `first_returns` cuentan hitos únicos por persona **en el día en que ocurren**, no porcentajes. No dividas los regresos de hoy por los registros de hoy. Evalúa tasas con el export por cohorte del sistema de analítica y la [guía de tipos de negocio](../references/tipos-de-negocio.md).
 
 **Eventos**: objeto JSON con event_id estable global por proyecto, kind, entity (ID opaco), occurred_at (ISO con zona) y source permitido. Para idempotencia usa el mismo event_id al reintentar. Al crear un archivo en inbox, escribe primero un temporal y renómbralo a .json de forma atómica. El runner consulta hasta 500 archivos por pasada, registra duplicados sin repetir alertas, agrupa por tipo/entidad/fuente/ventana y archiva válidos e inválidos en processed/rejected. No crea alertas externas. Por exposición de datos, no inyectes al runner archivos originales de leads o payloads completos.
 
@@ -44,7 +54,7 @@ Ejemplo seguro:
 2. **Hay un export agregado CSV:** usa el conversor local. Las columnas obligatorias son `day,currency,channel`; las demás son métricas admitidas. Deja el canal vacío para el total diario, y deja una cifra vacía si no está disponible. No incluyas nombres, identificadores de clientes ni texto libre.
 3. **No hay export:** entrega al dueño un contrato de entrada y una prueba con datos ficticios. El skill no crea acceso por su cuenta. No actives calendario ni notificaciones hasta verificar una corrida real autorizada.
 
-Prueba local desde `avanzado/` (Python 3.10+). El ejemplo contiene datos ficticios de una fecha fija.
+Prueba local desde `avanzado/` (Python 3.10+). El ejemplo contiene datos ficticios de una fecha fija, en pesos chilenos (CLP no tiene decimales, así que las «unidades menores» son pesos) y con la zona `America/Santiago`.
 
 ```bash
 python3 -m unittest discover -s tests -v
